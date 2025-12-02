@@ -1,1 +1,12 @@
+<nav class="navbar">
+  <div class="nav-buttons">
+    @if (auth.isAuthenticated()) {
+      <span>Rol: {{ auth.getRole() }}</span>
+      <br>
+      <button (click)="logout()" class="btn-logout">Cerrar sesión</button>
+    } @else {
+      <a routerLink="/public/login" class="btn-login">Iniciar sesión</a>
+    }
+  </div>
+</nav>
 <router-outlet />
